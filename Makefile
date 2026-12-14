@@ -23,6 +23,10 @@ build:
 
 book := build/the-alphabet.pdf
 
+.PHONY: db
+db:
+	@printf '%s\n' '{"version":1,"kind":"pdf","path":"$(book)","target":"build","title":"The Alphabet","notes":"# The Alphabet\n\nThe print edition of Don’t Finish the Pyramids. The manuscript is in `chapters/` and the sign drawings are in `assets/`. Run `make build` to refresh the interior."}'
+
 src/logos-demos/bin/book-release:
 	git clone --depth=1 --branch master https://github.com/logos-demos/logos-demos.git src/logos-demos
 
